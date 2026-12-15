@@ -1,5 +1,5 @@
 {
-  "name": "my-validator",
+  "name": "my-validator-x",
   "description": "String validation and sanitization",
   "version": "13.15.35-0.0.1",
   "sideEffects": false,
