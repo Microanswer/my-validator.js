@@ -1,9 +1,9 @@
 {
-  "name": "validator",
+  "name": "my-validator",
   "description": "String validation and sanitization",
-  "version": "13.15.35",
+  "version": "13.15.35-0.0.1",
   "sideEffects": false,
-  "homepage": "https://github.com/validatorjs/validator.js",
+  "homepage": "https://github.com/microanswer/my-validator.js",
   "files": [
     "index.js",
     "es",
@@ -23,17 +23,17 @@
     "sanitise",
     "assert"
   ],
-  "author": "Chris O'Hara <cohara87@gmail.com>",
+  "author": "Microanswer <microanswer@gmail.com>",
   "contributors": [
-    "Anthony Nandaa (https://github.com/profnandaa)"
+    "Microanswer (https://github.com/microanswer)"
   ],
   "main": "index.js",
   "bugs": {
-    "url": "https://github.com/validatorjs/validator.js/issues"
+    "url": "https://github.com/microanswer/my-validator.js/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/validatorjs/validator.js.git"
+    "url": "git+https://github.com/microanswer/my-validator.js.git"
   },
   "devDependencies": {
     "@babel/cli": "^7.28.3",

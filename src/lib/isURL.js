@@ -53,7 +53,7 @@ const default_url_options = {
 
 const wrapped_ipv6 = /^\[([^\]]+)\](?::([0-9]+))?$/;
 
-export default function isURL(url, options) {
+function isURL_(url, options) {
   assertString(url);
   if (!url || /[\s<>]/.test(url)) {
     return false;
@@ -264,4 +264,37 @@ export default function isURL(url, options) {
   }
 
   return true;
+}
+
+export default function isURL(url, options) {
+  assertString(url);
+  if (!url || /[\s<>]/.test(url)) {
+    return false;
+  }
+  if (url.indexOf('mailto:') === 0) {
+    return false;
+  }
+  options = merge(options, default_url_options);
+
+  if (options.validate_length && url.length > options.max_allowed_length) {
+    return false;
+  }
+
+  if (!options.allow_fragments && includes(url, '#')) {
+    return false;
+  }
+
+  if (!options.allow_query_components && (includes(url, '?') || includes(url, '&'))) {
+    return false;
+  }
+
+
+  try {
+    const parsed = new URL(url);
+    // 只允许 http/https/ftp，拒绝 javascript: 等
+    if (!options.protocols.includes(parsed.protocol.replace(":", ""))) return false;
+    return true;
+  } catch {
+    return false;
+  }
 }
